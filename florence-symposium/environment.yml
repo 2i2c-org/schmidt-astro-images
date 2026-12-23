@@ -40,7 +40,9 @@ dependencies:
 
   - pip:
       # AAS 249
-      - tsos_plugins[timedomain,dsa,ifs,lfast,sky,kilonova] @ git+https://github.com/schmidt-observatories/tsos-plugins@main#subdirectory=tsos-plugins
+      # since it's unclear when we'll make tsos-plugins repo public, CI/CD fails during github actions image build
+      # since 2i2c JupyterHub does have access to this private repo via GitHub App, comment out here in favor "!pip install" at top of demo.ipynb 
+      #- tsos_plugins[timedomain,dsa,ifs,lfast,sky,kilonova] @ git+https://github.com/schmidt-observatories/tsos-plugins@main#subdirectory=tsos-plugins
       - lsdb==0.12.0
       - photutils
       - reproject

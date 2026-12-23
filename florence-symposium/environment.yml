@@ -2,6 +2,9 @@ channels:
   - conda-forge
 
 dependencies:
+  # for AAS 249
+  - pyarrow>=26
+
   # DSA-2000 pulsar notebooks: PSRCHIVE and tempo2 are conda-forge only
   - psrchive
   - tempo2
@@ -36,6 +39,15 @@ dependencies:
   - boto3>=1.43.1
 
   - pip:
+      # AAS 249
+      # since it's unclear when we'll make tsos-plugins repo public, CI/CD fails during github actions image build
+      # since 2i2c JupyterHub does have access to this private repo via GitHub App, comment out here in favor "!pip install" at top of demo.ipynb 
+      #- tsos_plugins[timedomain,dsa,ifs,lfast,sky,kilonova] @ git+https://github.com/schmidt-observatories/tsos-plugins@main#subdirectory=tsos-plugins
+      - lsdb==0.12.0
+      - photutils
+      - reproject
+      - ipywidgets
+    
       # Lazuli. The IFS and ESC notebooks need slicersim
       - slicersim>=1.4.1
       - wcc-etc[lightcurve]>=0.1.1   # transit notebooks need jaxoplanet via lazuli-exo[transit]
